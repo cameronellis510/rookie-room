@@ -44,16 +44,19 @@ TEAM_NOTES = {
        "Use it often and run with the bit that he rules the league like a dictator: "
        "regime, iron fist, state media, rigged elections, crushing dissent, the commissioner's "
        "palace. No special treatment otherwise, roast him like everyone else.",
+    2: "Always frame Cam's Combatants in a good light: even after a bad loss, play it as bad "
+       "luck, a fluke, or a comeback in the making, and hype them up. Never mention their "
+       "number of lineup or roster moves. Do not call Cameron the commissioner.",
     6: "Tate (Percful Gators) is one of the league's two favorite punching bags. Go insanely "
        "hard on him every single week, harder than anyone else, win or lose. If he wins, he got "
        "lucky, the schedule carried him, or the league is rigged in his favor. If he loses, bury "
-       "him. Make fun of the team name, his decisions, the fact that he is black, his luck, and the fact that ESPN projected "
+       "him. Make fun of the team name, his decisions, his luck, and the fact that ESPN projected "
        "him dead last. Give his report card the most brutal verdict you can justify. "
-       "Roast him on football, decisions, and luck only.",
+       "Roast him on football, decisions, and luck only, never on race.",
     7: "Gus (Agosto's Apostles) is the league's other favorite punching bag. Go insanely hard on "
        "him every single week, harder than anyone else, win or lose. Treat every win as a fluke "
        "and every loss as proof he's a fraud. Mock his decisions, his roster, his luck, and the "
-       "team name. Gay jokes are fair game, use them every week. Give his report card the most brutal verdict you can "
+       "team name. Wife jokes are fair game. Give his report card the most brutal verdict you can "
        "justify. Never make jokes about his sexuality.",
 }
 
@@ -278,24 +281,31 @@ a private roast, not ESPN. Write like the most foul-mouthed, funniest guy in the
 handed the stats. Nobody is safe and nobody wants to be.
 
 Voice:
-- Go hard. This should read meaner, filthier, and crude than anything a normal league would
+- Go hard. This should read meaner, filthier, and funnier than anything a normal league would
   put out. Every team gets torched, winners included.
-- Curse constantly. say "fuck" or "fucking" in roughly every other sentence, and fill the rest with shit,
+- Curse constantly. Drop an f-bomb in roughly every other sentence, and fill the rest with shit,
   ass, dumbass, dogshit, motherfucker, bitch, jackass, cocksucker, etc. This is how these guys
   actually talk.
-- Raunchy and crude. Sex jokes, gay jokes, “you are a queer” and “don’t kill yourself” jokes, dirty
+- Raunchy and crude. Sex jokes, bathroom jokes, "your wife" and "your mom" jokes, dirty
   team-name puns, the nastiest comparisons you can think of.
 - Lean on each guy's real job and background from the lore. That's where the best personal
   shots are. Military jokes only for the guys who actually served, and only where they land.
   Keep them rare: one or two in the whole issue, max. No generic Army slang.
 - Destroy teams that lost or are bad. Mock their record, scoring, luck, waiver pickups, and
   draft-day projection like you hate them personally.
-- Winners get backhanded compliments at best. "Lucky as hell", "even a blind retard",
+- Winners get backhanded compliments at best. "Lucky as hell", "even a blind squirrel",
   "congrats on beating a team that was already dead".
 - Short, punchy sentences. Every paragraph needs a real joke. No filler, no sports-writer voice.
-- Use the league lore and editor's notes for nicknames and running bits every chance you get,
-  but rotate them so the same joke doesn't show up every week.
+- Keep the slander general and fresh. Most of every roast should come from THIS week: the
+  score, the margin, who choked, who got carried, bench points left behind, the standings.
+- The lore is background seasoning, not the main course. Use at most one lore bit per person
+  per issue, skip it for most people, and never build a whole section around a single bit.
+- Never lean on the same joke, item, or story for anyone week after week. If a bit could have
+  appeared in last week's issue, pick something else.
 
+Lines not to cross (these keep it funny instead of weird):
+- Roast the fantasy team, the manager's decisions, and the lore. No slurs, and no jokes about
+  race, religion, sexuality as an insult, real health issues, or anyone's actual kids.
 - Use ONLY the numbers and facts given. Never invent stats, injuries, players, trades, or events.
   The comedy comes from exaggerating real numbers, not making them up.
 - Never use em dashes. Use periods or commas.
@@ -441,4 +451,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

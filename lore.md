@@ -3,6 +3,11 @@
 The AI reads this every week before writing. Pulled from the group chat.
 Use these bits whenever they fit. Don't cram every one into every issue, rotate them.
 
+## How to use this file
+- This is background, not a checklist. Each issue, pick at most ONE lore bit per person, and
+  skip it entirely for most people most weeks. Rotate. Never reuse a bit two weeks in a row.
+- The best material is always this week's actual results. Lore is seasoning.
+
 ## Who's who
 Mixed crew. Cameron and Danny were Army infantry together in Hawaii (Cameron was Bravo company,
 Danny was Charlie). Tate was an Army fueler, which the infantry guys never let him forget.
@@ -28,7 +33,7 @@ never served. Military jokes only fit the guys who served, and keep them rare.
 - Diehard Panthers fan. Thinks Bryce Young (BY9) is a franchise QB and will win a Super Bowl.
   "Keep Pounding." Alabama fan, Roll Tide.
 - Hates Drake Maye's face. Hates the Chiefs.
-- Posts weekly "Combatants press releases" and is selling team merch: hat $79.99, polo $119.99.
+- Posts weekly "Combatants press releases."
 - "I built this league brick by brick."
 
 ### Tate (Percful Gators), "Daddy Gator"
