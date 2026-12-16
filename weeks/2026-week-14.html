@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="The Rookie Room: Week 14">
+<meta property="og:description" content="Tate Benches 113 Points, Starts His Fucking Asshole">
+<title>The Rookie Room Week 14</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: navy broadcast masthead with a TRR shield, red rule, scoreboard, then one column. */
+:root {
+  --bg: #f4f6fb; --paper: #ffffff; --ink: #0c1a33; --muted: #55607a; --rule: #d8dde9;
+  --navy: #0b2a5b; --navy-2: #071d42; --navy-ink: #ffffff; --navy-muted: #a9b8d6;
+  --red: #c8102e; --red-text: #b30d28; --blue-text: #1d4f9c; --steady: #6b7590;
+  --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --body: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #060c19; --paper: #0d1628; --ink: #e9edf6; --muted: #9aa6c0; --rule: #1e2a44;
+  --navy: #0a2350; --navy-2: #051633; --navy-ink: #ffffff; --navy-muted: #9fb1d4;
+  --red: #e0233f; --red-text: #ff6b7d; --blue-text: #7fa8ee; --steady: #96a0b8; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #060c19; --paper: #0d1628; --ink: #e9edf6; --muted: #9aa6c0; --rule: #1e2a44;
+  --navy: #0a2350; --navy-2: #051633; --navy-ink: #ffffff; --navy-muted: #9fb1d4;
+  --red: #e0233f; --red-text: #ff6b7d; --blue-text: #7fa8ee; --steady: #96a0b8; color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.6 var(--body); }
+.wrap { max-width: 48rem; margin: 0 auto; padding-inline: 16px; }
+
+/* masthead */
+.mast { background: var(--navy); color: var(--navy-ink); border-bottom: 6px solid var(--red);
+  box-shadow: inset 0 -10px 0 -4px #fff; }
+.mast .wrap { padding-block: 1.75rem 2rem; display: grid; gap: 1.25rem; }
+.brand { display: flex; align-items: center; gap: 1rem; }
+.shield { width: 64px; height: 74px; flex: none; filter: drop-shadow(0 3px 6px rgba(0,0,0,.35)); }
+.brand-text { display: grid; gap: .35rem; min-width: 0; }
+.issue { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font: 600 .72rem/1 var(--mono);
+  letter-spacing: .14em; text-transform: uppercase; color: var(--navy-muted); }
+.issue b { color: #fff; background: var(--red); padding: .2rem .45rem; border-radius: 2px; font-weight: 600; }
+h1.name { margin: 0; font: 900 clamp(2.4rem, 10vw, 4.6rem)/.88 var(--display); text-transform: uppercase; letter-spacing: .01em; }
+.headline { margin: 0; font: 900 clamp(1.6rem, 5.5vw, 2.4rem)/1.02 var(--display); text-wrap: balance; text-transform: uppercase; }
+.headline span { color: #fff; background: linear-gradient(transparent 62%, var(--red) 62%); }
+
+/* scoreboard */
+.board { display: grid; grid-template-columns: repeat(auto-fit, minmax(16.5rem, 1fr)); gap: 2px;
+  background: var(--navy-2); border: 2px solid var(--navy-2); border-radius: 6px; overflow: hidden; }
+.game { background: #04112b; padding: .7rem .85rem; display: grid; gap: .3rem; }
+.row { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; font-family: var(--mono); }
+.row .t { font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; color: #8796b6;
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .p { font-size: 1.15rem; font-weight: 600; font-variant-numeric: tabular-nums; color: #66749a; }
+.row.w .t { color: #fff; } .row.w .p { color: #fff; text-shadow: 0 0 12px rgba(255,255,255,.35); }
+.game .m { font: 500 .68rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #ff6b7d; }
+
+/* body */
+main .wrap { padding-block: 2.25rem 3rem; display: grid; gap: 2.75rem; }
+.intro { font-size: 1.22rem; line-height: 1.55; margin: 0; }
+section { display: grid; gap: 1rem; }
+h2 { margin: 0; font: 900 1.1rem/1 var(--display); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--red-text); display: flex; align-items: center; gap: .75rem; }
+h2::after { content: ""; flex: 1; height: 3px; background: linear-gradient(90deg, var(--red) 0 33%, var(--rule) 33% 66%, var(--navy) 66%); opacity: .85; }
+
+.recap { display: grid; gap: .35rem; padding-block: .25rem 1.1rem; border-bottom: 1px solid var(--rule); }
+.recap:last-child { border-bottom: 0; padding-bottom: 0; }
+.recap h3 { margin: 0; font: 800 1.6rem/1.08 var(--display); text-wrap: balance; text-transform: uppercase; }
+.line { font: 500 .8rem/1.4 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.line .wn { color: var(--blue-text); font-weight: 600; } .line .ls { color: var(--red-text); }
+.recap p { margin: .2rem 0 0; max-width: 65ch; }
+
+.teams { display: grid; gap: 12px; }
+.team { background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 1rem 1.1rem;
+  display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; }
+.team .rk { grid-row: span 3; font: 900 2.4rem/1 var(--display); color: var(--rule); min-width: 2ch; }
+.team .top { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; min-width: 0; }
+.team .nm { font: 800 1.35rem/1.1 var(--display); text-transform: uppercase; }
+.team .meta { font: 500 .75rem/1.3 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.verdict { justify-self: start; display: inline-flex; align-items: center; gap: .4rem; font: 600 .7rem/1 var(--mono);
+  letter-spacing: .1em; text-transform: uppercase; padding: .35rem .55rem; border-radius: 2px; border: 1px solid currentColor; }
+.verdict.up { color: var(--blue-text); } .verdict.down { color: var(--red-text); } .verdict.steady { color: var(--steady); }
+.team p { margin: 0; min-width: 0; max-width: 65ch; }
+
+.previews { display: grid; gap: 12px; }
+.preview { background: var(--navy); color: var(--navy-ink); border-radius: 4px; border-top: 4px solid var(--red); padding: 1rem 1.1rem 1.15rem; display: grid; gap: .55rem; }
+.vs { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: .75rem; padding-bottom: .65rem; border-bottom: 1px solid rgba(255,255,255,.15); }
+.side { display: grid; gap: .15rem; min-width: 0; }
+.side.r { text-align: right; }
+.pn { font: 800 1.15rem/1.05 var(--display); text-transform: uppercase; overflow-wrap: anywhere; }
+.pr { font: 500 .7rem/1.2 var(--mono); color: var(--navy-muted); letter-spacing: .04em; }
+.v { font: 900 1rem/1 var(--display); color: #fff; background: var(--red); padding: .35rem .5rem; border-radius: 2px; letter-spacing: .08em; }
+.preview h3 { margin: 0; font: 800 1.35rem/1.1 var(--display); text-transform: uppercase; text-wrap: balance; color: #fff; }
+.preview p { margin: 0; color: #d5ddee; max-width: 65ch; }
+
+.tbl { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font: 500 .88rem/1.3 var(--mono); font-variant-numeric: tabular-nums; }
+th { text-align: right; font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding: .5rem; border-bottom: 2px solid var(--navy); }
+td { text-align: right; padding: .6rem .5rem; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th:nth-child(-n+2), td:nth-child(-n+2) { text-align: left; }
+td.team-c { font-family: var(--body); font-weight: 600; font-size: .98rem; white-space: normal; min-width: 10rem; }
+td.team-c small { display: block; font: 500 .72rem/1.3 var(--mono); color: var(--muted); }
+td.rk-c { color: var(--muted); width: 2rem; }
+tr.cut td { border-bottom: 2px dashed var(--red); }
+.note { font: 500 .75rem/1.5 var(--mono); color: var(--muted); margin: 0; }
+
+.take { margin: 0; max-width: 65ch; }
+.signoff { margin: 0; padding: 1.25rem 1.25rem; background: var(--red); color: #fff; border-radius: 4px;
+  font: 900 clamp(1.4rem, 4.5vw, 1.9rem)/1.1 var(--display); text-transform: uppercase; text-wrap: balance; }
+
+.archive { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+.archive li { display: flex; gap: 1rem; align-items: baseline; font-size: .97rem; }
+.archive .wk { font: 600 .75rem/1 var(--mono); color: var(--muted); min-width: 4.5rem; letter-spacing: .06em; text-transform: uppercase; }
+a { color: var(--blue-text); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+footer { background: var(--navy); color: var(--navy-muted); border-top: 4px solid var(--red); }
+footer .wrap { padding-block: 1.25rem 2rem; font: 500 .72rem/1.6 var(--mono); }
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <div class="brand">
+      <svg class="shield" viewBox="0 0 100 116" role="img" aria-label="TRR shield">
+        <path d="M50 3 L95 13 V60 C95 89 74 106 50 113 C26 106 5 89 5 60 V13 Z" fill="#ffffff"/>
+        <path d="M50 9 L89 17.5 V60 C89 85 71 100 50 106.5 C29 100 11 85 11 60 V17.5 Z" fill="#0b2a5b"/>
+        <path d="M11 17.5 L50 9 L89 17.5 V36 H11 Z" fill="#c8102e"/>
+        <g fill="#ffffff">
+          <polygon points="30,22.5 31.5,26.8 36,26.8 32.4,29.4 33.8,33.6 30,31 26.2,33.6 27.6,29.4 24,26.8 28.5,26.8"/>
+          <polygon points="50,20.5 51.5,24.8 56,24.8 52.4,27.4 53.8,31.6 50,29 46.2,31.6 47.6,27.4 44,24.8 48.5,24.8"/>
+          <polygon points="70,22.5 71.5,26.8 76,26.8 72.4,29.4 73.8,33.6 70,31 66.2,33.6 67.6,29.4 64,26.8 68.5,26.8"/>
+        </g>
+        <rect x="11" y="36" width="78" height="3" fill="#ffffff"/>
+        <text x="50" y="78" text-anchor="middle" fill="#ffffff" font-family="Big Shoulders Display, Impact, sans-serif" font-weight="900" font-size="34" letter-spacing="1">TRR</text>
+      </svg>
+      <div class="brand-text">
+        <div class="issue"><b>Week 14</b><span>2026 season</span><span>Issue 14</span></div>
+        <h1 class="name">The Rookie Room</h1>
+      </div>
+    </div>
+    <p class="headline"><span>Tate Benches 113 Points, Starts His Fucking Asshole</span></p>
+    <div class="board" aria-label="Week 14 final scores">
+      
+      <div class="game">
+        <div class="row w"><span class="t">Cam&#39;s Combatants</span><span class="p">199.28</span></div>
+        <div class="row"><span class="t">Percful Gators</span><span class="p">186.04</span></div>
+        <div class="m">Final · by 13.24</div>
+      </div>
+      
+      <div class="game">
+        <div class="row w"><span class="t">Space Cadets</span><span class="p">192.44</span></div>
+        <div class="row"><span class="t">Unsolicited Dak Pics</span><span class="p">184.58</span></div>
+        <div class="m">Final · by 7.86</div>
+      </div>
+      
+      <div class="game">
+        <div class="row w"><span class="t">The Rowdy Gentlemen</span><span class="p">176.40</span></div>
+        <div class="row"><span class="t">The Cartel</span><span class="p">105.84</span></div>
+        <div class="m">Final · by 70.56</div>
+      </div>
+      
+      <div class="game">
+        <div class="row w"><span class="t">Dave&#39;s Dirty Dawgs</span><span class="p">120.26</span></div>
+        <div class="row"><span class="t">Agosto&#39;s Apostles</span><span class="p">100.08</span></div>
+        <div class="m">Final · by 20.18</div>
+      </div>
+      
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <p class="intro">Week 14 gave us a 10-4 team with the fewest fucking points in the league and a 7-7 team that apparently needs Josh Allen to score 90. Cameron hung 199.28 on Tate while Gus barely cracked triple digits with the enthusiasm of a guy trying to cum on antidepressant commercials. Four teams are 7-7, two of them have won three straight, and one of them has lost six fucking straight. Guess which dumbass ESPN had finishing dead last.</p>
+
+    <section>
+      <h2>The Games</h2>
+      
+      <article class="recap">
+        <h3>The Big Yahu Wins a Suspiciously Close Election</h3>
+        <div class="line"><span class="wn">Space Cadets 192.44</span> &nbsp;def.&nbsp; <span class="ls">Unsolicited Dak Pics 184.58</span></div>
+        <p>Gregory squeezed out a 192.44-184.58 win, and state media has already declared it a fucking landslide. Chuba Hubbard put up 46.5 and Jonathan Taylor added 27.5 while The Big Yahu sat on his royal ass watching Chris Olave score 30.6 on the bench. Blake got 35.48 from Brock Purdy and 28.8 from Tony Pollard just to lose by 7.86. That&#39;s the fourth-highest score of the week and another unsolicited Dak pic nobody fucking asked for. Congratulations to Gregory on surviving a legitimate challenge from a man who&#39;s 4-10. The palace must&#39;ve smelled like absolute shit during that one.</p>
+      </article>
+      
+      <article class="recap">
+        <h3>BY9 Fucks Daddy Gator in Broad Daylight</h3>
+        <div class="line"><span class="wn">Cam&#39;s Combatants 199.28</span> &nbsp;def.&nbsp; <span class="ls">Percful Gators 186.04</span></div>
+        <p>Josh Allen scored 58.64 fucking points and Tate STILL found a way to lose 199.28-186.04. Cameron got 47.68 from Bryce Young, 29.2 from Amon-Ra St. Brown and absolutely nothing from Brenton Strange, because apparently beating Tate requires a handicap. Meanwhile, Jaylin Noel gave the Percful Gators a big fat zero while Jaxon Smith-Njigba dropped 45.6 on the bench. Tate lost by 13.24 with 113.08 sitting down, enough to beat Gus&#39;s entire fucking starting lineup. Josh Allen could&#39;ve personally delivered this dumbass a win with a bow on it and Tate would&#39;ve shoved it up his own ass looking for the receipt. #TateHateWeek continues to be the most wonderful time of the year.</p>
+      </article>
+      
+      <article class="recap">
+        <h3>Two Limp Dicks Fighting Over a Urinal</h3>
+        <div class="line"><span class="wn">Dave&#39;s Dirty Dawgs 120.26</span> &nbsp;def.&nbsp; <span class="ls">Agosto&#39;s Apostles 100.08</span></div>
+        <p>David beat Gus 120.26-100.08 in a game that should&#39;ve been played behind a fucking gas station. C.J. Stroud scored 31.76 and Ladd McConkey added 19, which was apparently enough offense to put away the second-place team in the league. Chase McLaughlin scored negative one for David, so naturally Tyler Bass took that personally and gave Gus negative fucking four. Joe Burrow led the Apostles with 25.18 while Harold Fannin Jr. sat on the bench with 19. Gus had 71.3 bench points and a combined 0-7 record against everybody else&#39;s score this week. David won by 20.18 and somehow owes the rest of us a fucking apology.</p>
+      </article>
+      
+      <article class="recap">
+        <h3>Danny Takes 70.56 Off the Top</h3>
+        <div class="line"><span class="wn">The Rowdy Gentlemen 176.40</span> &nbsp;def.&nbsp; <span class="ls">The Cartel 105.84</span></div>
+        <p>Danny beat Angel 176.4-105.84 and left enough room in that ass to parallel park a fucking bus. Jameson Williams dropped 34 and Drake London added 30.6 while the Bears defense chipped in negative one for comic relief. Angel got 43.34 from Jared Goff, then the rest of The Cartel apparently decided that was plenty. The Bills defense scored negative six, which is an impressive amount of shit to contribute to an already overflowing toilet. Danny even had 81.8 on the bench, including 24.5 from Chase Brown. Imagine leading the league in scoring and getting your fucking scalp taken by a barber with a losing record.</p>
+      </article>
+      
+    </section>
+
+    
+    <section>
+      <h2>Team Report Cards</h2>
+      <div class="teams">
+        
+        <article class="team">
+          <span class="rk">1</span>
+          <div class="top">
+            <span class="nm">Dave&#39;s Dirty Dawgs</span>
+            <span class="meta">David · 10-4 · 2111.80 PF</span>
+          </div>
+          <span class="verdict steady">&#9644; Schedule Welfare Queen</span>
+          <p>David is 10-4, dead fucking last in scoring and 45-53 in all-play. He&#39;s allowed the fewest points in the league, and this week his opponent practically handed him a warm washcloth when he finished. The Dawgs would&#39;ve lost to five teams with that 120.26. First place has never looked so much like a participation trophy with somebody else&#39;s name scratched off.</p>
+        </article>
+        
+        <article class="team">
+          <span class="rk">2</span>
+          <div class="top">
+            <span class="nm">Agosto&#39;s Apostles</span>
+            <span class="meta">Gus · 8-6 · 2293.70 PF</span>
+          </div>
+          <span class="verdict down">&#9660; Absolute Fucking Fraud</span>
+          <p>Agosto&#39;s Apostles are 8-6 after two straight losses, and that 100.08 would&#39;ve beaten precisely fucking nobody. Thirty-five pickups, one trade and Gus has assembled a roster that couldn&#39;t outscore Tate&#39;s bench. He&#39;s fourth in scoring with a 50-48 all-play record, so second place is doing an incredible job of concealing how aggressively mediocre this shit is. Go ahead and tell us who you almost fucking played, Gustopher.</p>
+        </article>
+        
+        <article class="team">
+          <span class="rk">3</span>
+          <div class="top">
+            <span class="nm">The Cartel</span>
+            <span class="meta">Angel · 7-7 · 2357.12 PF</span>
+          </div>
+          <span class="verdict down">&#9660; Explosive Diarrhea</span>
+          <p>Angel still leads the league with 2357.12 points and a 59-39 all-play record, so there&#39;s a genuinely dangerous team buried somewhere under this week&#39;s steaming pile of shit. Getting blown out by 70.56 makes that first-place scoring rank look like a fucking typo. He&#39;s made five pickups all season, and after watching that 105.84, I&#39;d suggest getting acquainted with some more names.</p>
+        </article>
+        
+        <article class="team">
+          <span class="rk">4</span>
+          <div class="top">
+            <span class="nm">Cam&#39;s Combatants</span>
+            <span class="meta">Cameron · 7-7 · 2334.12 PF</span>
+          </div>
+          <span class="verdict up">&#9650; Champ Is Back</span>
+          <p>Cameron has won three straight, climbed to fourth and sits second in scoring after ESPN projected him seventh. He&#39;s 56-42 in all-play despite eating the third-most points against, so that 7-7 record undersells how fucking dangerous this team is. Bryce Young just scored 47.68, which means the rest of us have to listen to Cameron talk about BY9 with his dick out. Unfortunately, he&#39;s earned the floor.</p>
+        </article>
+        
+        <article class="team">
+          <span class="rk">5</span>
+          <div class="top">
+            <span class="nm">Space Cadets</span>
+            <span class="meta">Gregory · 7-7 · 2330.22 PF</span>
+          </div>
+          <span class="verdict up">&#9650; Regime Regaining Control</span>
+          <p>The Big Yahu has won three straight despite taking a league-high 2436.32 points against. Third in scoring and 57-41 in all-play is pretty fucking solid for a dictator whose subjects keep getting this close to dragging him out of the palace. Gregory is still fifth, though. Somebody check whether state media is allowed to print the whole standings.</p>
+        </article>
+        
+        <article class="team">
+          <span class="rk">6</span>
+          <div class="top">
+            <span class="nm">Percful Gators</span>
+            <span class="meta">Tate · 7-7 · 2223.58 PF</span>
+          </div>
+          <span class="verdict down">&#9660; Six-Loss Shit Geyser</span>
+          <p>Tate has lost SIX FUCKING STRAIGHT, turning a 7-1 start into a 7-7 skid mark. The Percful Gators are sixth in scoring, 43-55 in all-play and rapidly making ESPN&#39;s dead-last projection look like it came from a time traveler. Eleven pickups and one trade later, this dumb son of a bitch still can&#39;t locate the 45.6 points sitting directly underneath his starting lineup. His luck finally ran out, and it turns out there wasn&#39;t a fucking football manager underneath it.</p>
+        </article>
+        
+        <article class="team">
+          <span class="rk">7</span>
+          <div class="top">
+            <span class="nm">The Rowdy Gentlemen</span>
+            <span class="meta">Danny · 6-8 · 2199.06 PF</span>
+          </div>
+          <span class="verdict up">&#9650; Occasionally Rowdy</span>
+          <p>Danny just beat the league&#39;s highest-scoring team by 70.56, which is a hell of a way to announce that you&#39;re still seventh. He&#39;s 6-8, seventh in points and tied for the worst all-play record at 41-57. The 176.4 was encouraging, but let&#39;s see this motherfucker put together another one before we start calling the Gentlemen anything other than a very expensive occasional erection.</p>
+        </article>
+        
+        <article class="team">
+          <span class="rk">8</span>
+          <div class="top">
+            <span class="nm">Unsolicited Dak Pics</span>
+            <span class="meta">Blake · 4-10 · 2266.40 PF</span>
+          </div>
+          <span class="verdict down">&#9660; Retirement Fund Evaporated</span>
+          <p>ESPN projected Blake first and he&#39;s sitting dead fucking last at 4-10. Fifth in scoring suggests he&#39;s caught some bad breaks, but a 41-57 all-play record suggests he&#39;s also been perfectly capable of shitting himself without assistance. This is the guy trying to become a financial advisor. Put your retirement money in a fucking sock and bury it somewhere he can&#39;t find it.</p>
+        </article>
+        
+      </div>
+    </section>
+    
+
+    
+    <section>
+      <h2>Week 15 Preview</h2>
+      <div class="previews">
+        
+        <article class="preview">
+          <div class="vs">
+            <span class="side"><span class="pn">Cam&#39;s Combatants</span><span class="pr">Cameron · 7-7</span></span>
+            <span class="v">VS</span>
+            <span class="side r"><span class="pn">Space Cadets</span><span class="pr">Gregory · 7-7</span></span>
+          </div>
+          <h3>Cameron Storms the Fucking Palace</h3>
+          <p>Both teams are 7-7, both have won three straight and Cameron leads Gregory in season points by a whopping 3.90. The Big Yahu is one loss away from having to issue a dramatic fucking reminder that discussing the standings constitutes treason. Cameron just put up 199.28 with a zero in his lineup, so good luck trying to suppress that shit. Cameron wins, and state media experiences temporary technical difficulties.</p>
+        </article>
+        
+        <article class="preview">
+          <div class="vs">
+            <span class="side"><span class="pn">The Cartel</span><span class="pr">Angel · 7-7</span></span>
+            <span class="v">VS</span>
+            <span class="side r"><span class="pn">Percful Gators</span><span class="pr">Tate · 7-7</span></span>
+          </div>
+          <h3>Somebody Please Flush the Gators</h3>
+          <p>Angel just lost by 70.56 and somehow gets to walk into this matchup as the guy with significantly less embarrassing recent history. Tate has six straight losses and a fucking bench that could&#39;ve beaten Angel last week. The problem is that Tate gets to choose which players actually count. I&#39;m taking The Cartel to make it seven straight and send Daddy Gator another week deeper into the septic tank.</p>
+        </article>
+        
+        <article class="preview">
+          <div class="vs">
+            <span class="side"><span class="pn">The Rowdy Gentlemen</span><span class="pr">Danny · 6-8</span></span>
+            <span class="v">VS</span>
+            <span class="side r"><span class="pn">Unsolicited Dak Pics</span><span class="pr">Blake · 4-10</span></span>
+          </div>
+          <h3>The Motel Room Key Invitational</h3>
+          <p>Danny and Blake have identical 41-57 all-play records, so this is basically two turds arguing over which one deserves the window seat. Blake actually has 67.34 more season points than Danny and two fewer fucking wins. Danny just handed out a 70.56-point ass whipping, but Blake&#39;s 184.58 would&#39;ve beaten him last week. Fuck it, I&#39;m taking Blake to win and make the motel situation considerably more uncomfortable for Danny.</p>
+        </article>
+        
+      </div>
+    </section>
+    
+
+    <section>
+      <h2>Standings</h2>
+      <p class="take">David and Gus occupy the top two spots after combining for 220.34 this week, while four teams are jammed together at 7-7 like assholes trying to leave a stadium through the same bathroom stall. Cameron and Gregory are surging, Angel still owns the scoring crown, and Tate is falling down the stairs with his fucking pants around his ankles. The standings make considerably more sense if you read them as a ranking of who the schedule has sucked off the hardest.</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>#</th><th>Team</th><th>W-L</th><th>PF</th><th>PA</th><th>All-play</th><th>Strk</th></tr></thead>
+          <tbody>
+            
+            <tr>
+              <td class="rk-c">1</td>
+              <td class="team-c">Dave&#39;s Dirty Dawgs<small>David</small></td>
+              <td>10-4</td>
+              <td>2111.80</td>
+              <td>1987.62</td>
+              <td>45-53</td>
+              <td>W1</td>
+            </tr>
+            
+            <tr>
+              <td class="rk-c">2</td>
+              <td class="team-c">Agosto&#39;s Apostles<small>Gus</small></td>
+              <td>8-6</td>
+              <td>2293.70</td>
+              <td>2215.12</td>
+              <td>50-48</td>
+              <td>L2</td>
+            </tr>
+            
+            <tr>
+              <td class="rk-c">3</td>
+              <td class="team-c">The Cartel<small>Angel</small></td>
+              <td>7-7</td>
+              <td>2357.12</td>
+              <td>2369.62</td>
+              <td>59-39</td>
+              <td>L1</td>
+            </tr>
+            
+            <tr>
+              <td class="rk-c">4</td>
+              <td class="team-c">Cam&#39;s Combatants<small>Cameron</small></td>
+              <td>7-7</td>
+              <td>2334.12</td>
+              <td>2367.94</td>
+              <td>56-42</td>
+              <td>W3</td>
+            </tr>
+            
+            <tr>
+              <td class="rk-c">5</td>
+              <td class="team-c">Space Cadets<small>Gregory</small></td>
+              <td>7-7</td>
+              <td>2330.22</td>
+              <td>2436.32</td>
+              <td>57-41</td>
+              <td>W3</td>
+            </tr>
+            
+            <tr class="cut">
+              <td class="rk-c">6</td>
+              <td class="team-c">Percful Gators<small>Tate</small></td>
+              <td>7-7</td>
+              <td>2223.58</td>
+              <td>2266.62</td>
+              <td>43-55</td>
+              <td>L6</td>
+            </tr>
+            
+            <tr>
+              <td class="rk-c">7</td>
+              <td class="team-c">The Rowdy Gentlemen<small>Danny</small></td>
+              <td>6-8</td>
+              <td>2199.06</td>
+              <td>2161.34</td>
+              <td>41-57</td>
+              <td>W1</td>
+            </tr>
+            
+            <tr>
+              <td class="rk-c">8</td>
+              <td class="team-c">Unsolicited Dak Pics<small>Blake</small></td>
+              <td>4-10</td>
+              <td>2266.40</td>
+              <td>2311.42</td>
+              <td>41-57</td>
+              <td>L1</td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+      <p class="note">All-play: your record if you played every team every week. Dashed line is the playoff cut.</p>
+    </section>
+
+    <p class="signoff">Tate, next week start your bench and leave yourself on the fucking waiver wire.</p>
+
+    
+    <section>
+      <h2>Back Issues</h2>
+      <ul class="archive">
+        
+        <li><span class="wk">Week 14</span><a href="../weeks/2026-week-14.html">Tate Benches 113 Points, Starts His Fucking Asshole</a></li>
+        
+        <li><span class="wk">Week 13</span><a href="../weeks/2026-week-13.html">Gators Gag, Gus Gets Gutted</a></li>
+        
+        <li><span class="wk">Week 12</span><a href="../weeks/2026-week-12.html">Big Yahu nukes, Gator pukes, and Gus accidentally looks smart</a></li>
+        
+        <li><span class="wk">Week 11</span><a href="../weeks/2026-week-11.html">Big Yahu gets spaced, Gator eats 47 points of hot dogshit</a></li>
+        
+        <li><span class="wk">Week 10</span><a href="../weeks/2026-week-10.html">Danny drops a nuke, Tate eats a -7 turd, and Big Yahu spies a W</a></li>
+        
+        <li><span class="wk">Week 9</span><a href="../weeks/2026-week-09.html">Cam nukes Big Yahu. Tate trips on his rice cakes.</a></li>
+        
+        <li><span class="wk">Week 8</span><a href="../weeks/2026-week-08.html">Gus nukes the Big Yahu, Blake drags Cam by his $119 polo</a></li>
+        
+        <li><span class="wk">Week 7</span><a href="../weeks/2026-week-07.html">Week 7: State-Run Butt-Kicking, Bench Crimes, and Crayon Cuisine</a></li>
+        
+        <li><span class="wk">Week 6</span><a href="../weeks/2026-week-06.html">Week 6: Tate Stumbles Into First, Gus Gets Spanked, Cam Wins By A Pube</a></li>
+        
+        <li><span class="wk">Week 5</span><a href="../weeks/2026-week-05.html">Week 5: Points, Pain, and Pure Dumbassery</a></li>
+        
+        <li><span class="wk">Week 4</span><a href="../weeks/2026-week-04.html">The Cartel dropped 240 and pantsed the league</a></li>
+        
+        <li><span class="wk">Week 3</span><a href="../weeks/2026-week-03.html">Week 3: Angel nuked the lobby, Blake clogged the toilet, Tate keeps stealing lunch money</a></li>
+        
+      </ul>
+    </section>
+    
+  </div>
+</main>
+
+<footer><div class="wrap">The Rookie Room · Numbers from ESPN, opinions from a robot with no filter · Updated Dec 16, 2026</div></footer>
+</body>
+</html>
