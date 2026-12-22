@@ -36,6 +36,11 @@ ESPN_URL = (
     "{season}/segments/0/leagues/{league_id}"
 )
 BENCH_SLOTS = {20, 21}
+PLAYOFF_LABELS = {
+    "WINNERS_BRACKET": "PLAYOFFS",
+    "WINNERS_CONSOLATION_LADDER": "CONSOLATION",
+    "LOSERS_CONSOLATION_LADDER": "TOILET BOWL",
+}
 
 # Private notes to the AI about specific teams, by ESPN team id.
 # Delete a line to stop the special treatment.
@@ -93,6 +98,10 @@ def fetch_league(week=None):
 def latest_completed_week(league):
     done = {}
     for m in league.get("schedule", []):
+        if "away" not in m:
+            continue  # playoff byes have no opponent and never get a winner
+        if "CONSOLATION" in (m.get("playoffTierType") or "") and m.get("winner", "UNDECIDED") == "UNDECIDED":
+            continue  # a multi-week toilet bowl matchup shouldn't hold up the newsletter
         wk = m["matchupPeriodId"]
         done.setdefault(wk, True)
         if m.get("winner", "UNDECIDED") == "UNDECIDED":
@@ -154,14 +163,32 @@ def build_week(league, box, week):
             allplay[tid][0] += sum(pts > p for p in others)
             allplay[tid][1] += sum(pts < p for p in others)
 
-    games = []
+    # best-of-3 toilet bowl: count decided last-place games between each pair, up to this week
+    series = {}
+    for m in schedule:
+        if (m.get("playoffTierType") == "LOSERS_CONSOLATION_LADDER" and "away" in m
+                and m["matchupPeriodId"] <= week and m.get("winner") in ("HOME", "AWAY")):
+            pair = tuple(sorted((m["home"]["teamId"], m["away"]["teamId"])))
+            w = m["home"]["teamId"] if m["winner"] == "HOME" else m["away"]["teamId"]
+            series.setdefault(pair, {}).setdefault(w, 0)
+            series[pair][w] += 1
+
+    games, in_progress = [], []
     for m in schedule:
         if m["matchupPeriodId"] != week or "away" not in m:
             continue
         m = box_by_id.get(m["id"], m)
         h, a = m["home"], m["away"]
+        if m.get("winner", "UNDECIDED") == "UNDECIDED":
+            in_progress.append(f"{teams[h['teamId']]['name']} {round(h['totalPoints'], 2)} vs "
+                               f"{teams[a['teamId']]['name']} {round(a['totalPoints'], 2)} "
+                               f"({PLAYOFF_LABELS.get(m.get('playoffTierType'), 'game')}, still going)")
+            continue
         win, lose = (h, a) if h["totalPoints"] >= a["totalPoints"] else (a, h)
         games.append({
+            "stage": PLAYOFF_LABELS.get(m.get("playoffTierType"), ""),
+            "series": series_text(series, teams, h["teamId"], a["teamId"])
+                      if m.get("playoffTierType") == "LOSERS_CONSOLATION_LADDER" else "",
             "winner": teams[win["teamId"]], "loser": teams[lose["teamId"]],
             "winner_pts": round(win["totalPoints"], 2),
             "loser_pts": round(lose["totalPoints"], 2),
@@ -172,7 +199,10 @@ def build_week(league, box, week):
     upcoming = []
     for m in schedule:
         if m["matchupPeriodId"] == week + 1 and "away" in m:
-            upcoming.append({"home": teams[m["home"]["teamId"]], "away": teams[m["away"]["teamId"]]})
+            upcoming.append({"home": teams[m["home"]["teamId"]], "away": teams[m["away"]["teamId"]],
+                             "stage": PLAYOFF_LABELS.get(m.get("playoffTierType"), "")})
+    byes = [teams[m["home"]["teamId"]]["name"] for m in schedule
+            if m["matchupPeriodId"] == week + 1 and "away" not in m and "home" in m]
 
     scores = weekly.get(week, {})
     week_scores = sorted(({"team": teams[t], "pts": round(p, 2)} for t, p in scores.items()),
@@ -198,8 +228,23 @@ def build_week(league, box, week):
         "blowout": max(games, key=lambda g: g["margin"]) if games else None,
         "standings": standings,
         "upcoming": upcoming,
+        "byes": byes,
+        "in_progress": in_progress,
         "playoff_teams": (league.get("settings") or {}).get("scheduleSettings", {}).get("playoffTeamCount"),
     }
+
+
+def series_text(series, teams, t1, t2):
+    rec = series.get(tuple(sorted((t1, t2))), {})
+    a, b = rec.get(t1, 0), rec.get(t2, 0)
+    if a == b:
+        return f"best-of-3 Toilet Bowl series tied {a}-{b}"
+    lead, trail = (t1, t2) if a > b else (t2, t1)
+    hi, lo = max(a, b), min(a, b)
+    if hi >= 2:
+        return (f"{teams[trail]['name']} LOST the best-of-3 Toilet Bowl {lo}-{hi} and finishes last. "
+                f"Punishment time.")
+    return f"{teams[lead]['name']} leads the best-of-3 Toilet Bowl series {hi}-{lo}"
 
 
 def players(side):
@@ -236,8 +281,10 @@ def facts_for_ai(data):
     lines = [f"{data['league']} | {data['season']} season | Week {data['week']}", "", "RESULTS:"]
     for i, g in enumerate(data["games"]):
         w, l = g["winner"], g["loser"]
-        lines.append(f"[{i}] {w['name']} ({w['owner']}) {g['winner_pts']} def. "
-                     f"{l['name']} ({l['owner']}) {g['loser_pts']}, margin {g['margin']}")
+        tag = f"({g['stage']}) " if g.get("stage") else ""
+        lines.append(f"[{i}] {tag}{w['name']} ({w['owner']}) {g['winner_pts']} def. "
+                     f"{l['name']} ({l['owner']}) {g['loser_pts']}, margin {g['margin']}"
+                     + (f". {g['series']}" if g.get("series") else ""))
         for side, label in ((g["winner_players"], w["name"]), (g["loser_players"], l["name"])):
             if side["top"]:
                 tops = ", ".join(f"{p['name']} {p['pts']}" for p in side["top"])
@@ -270,8 +317,17 @@ def facts_for_ai(data):
         lines += ["", f"NEXT WEEK (Week {data['week'] + 1}) MATCHUPS:"]
         for i, u in enumerate(data["upcoming"]):
             a, b = u["home"], u["away"]
-            lines.append(f"  [{i}] {a['name']} ({a['owner']}, {a['wins']}-{a['losses']}, PF {a['pf']}) vs "
+            tag = f"({u['stage']}) " if u.get("stage") else ""
+            lines.append(f"  [{i}] {tag}{a['name']} ({a['owner']}, {a['wins']}-{a['losses']}, PF {a['pf']}) vs "
                          f"{b['name']} ({b['owner']}, {b['wins']}-{b['losses']}, PF {b['pf']})")
+    if data.get("in_progress"):
+        lines += ["", "STILL IN PROGRESS (multi-week matchup, no result yet, running totals only):"]
+        lines += [f"  {x}" for x in data["in_progress"]]
+    if data.get("byes"):
+        lines.append(f"  On a playoff bye next week: {', '.join(data['byes'])}")
+    if any(g.get("stage") for g in data["games"]):
+        lines += ["", "NOTE: The fantasy playoffs have started. Games tagged PLAYOFFS are win-or-go-home. "
+                  "Losers there are eliminated. TOILET BOWL games are a best-of-3 series to decide last place and the punishment."]
     return "\n".join(lines)
 
 
